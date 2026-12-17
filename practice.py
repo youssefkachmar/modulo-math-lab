@@ -2,6 +2,7 @@
 from calculations import integer
 
 HINTS = {
+ '9': ['Les valeurs publiques sont A = gᵃ modulo p et B = gᵇ modulo p.', 'Alice calcule Bᵃ modulo p ; Bob calcule Aᵇ modulo p. Les deux résultats doivent être égaux.', 'Eve voit p, g, A et B. Retrouver a à partir de A revient à résoudre gˣ ≡ A (mod p), un logarithme discret.'],
  '1': ['Cherchez le multiple de b juste inférieur ou égal à a.', 'Écrivez a = bq + r, avec 0 ≤ r < b. Pour a négatif, le quotient peut être négatif.', 'Calculez r = a − bq, puis vérifiez les deux bornes du reste.'],
  '2': ['Appliquez les divisions successives d’Euclide.', 'Le dernier reste non nul est le PGCD. Remontez les divisions pour écrire ce PGCD sous la forme au + bv.', 'Le PPCM vaut |ab| / PGCD(a, b). Plusieurs couples de coefficients de Bézout sont possibles.'],
  '3': ['Effectuez les deux divisions euclidiennes par n.', 'Pour un entier négatif aussi, choisissez un reste entre 0 et n − 1.', 'Comparez les restes : ils sont égaux si et seulement si les nombres sont congrus.'],
@@ -17,6 +18,7 @@ def practice_for(ex):
         return dict(key=key,label=label,options=options,when=when)
     yesno=[['yes','Oui'],['no','Non']]
     fields={
+      '9':[field('A','Valeur publique A (Alice)'),field('B','Valeur publique B (Bob)'),field('K','Secret partagé K')],
       '1':[field('q','Quotient q'),field('r','Reste r')],
       '2':[field('g','PGCD'),field('u','Coefficient u : au + bv = PGCD'),field('v','Coefficient v'),field('lcm','PPCM')],
       '3':[field('r','Reste de a'),field('s','Reste de b'),field('congruent','Les nombres sont-ils congrus ?',yesno)],

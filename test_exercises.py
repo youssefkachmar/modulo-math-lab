@@ -58,6 +58,13 @@ class SeriesTests(unittest.TestCase):
                                 expected = {x for x in range(a['n']) if (a['a']*x-a['b'])%a['n']==0}
                                 actual = set(range(a['x'],a['n'],a['modulus'])) if a['solvable'] else set()
                                 self.assertEqual(actual,expected)
+                            elif topic == "9":
+                                p = a['p']
+                                self.assertEqual({pow(a['g'], i, p) for i in range(1, p)}, set(range(1, p)))
+                                self.assertEqual(a['A'], pow(a['g'], a['a'], p))
+                                self.assertEqual(a['B'], pow(a['g'], a['b'], p))
+                                self.assertEqual(a['K'], pow(a['B'], a['a'], p))
+                                self.assertEqual(a['K'], pow(a['A'], a['b'], p))
                             else:
                                 self.assertEqual(a["n"],a["p"]*a["q"])
                                 self.assertEqual(a["e"]*a["d"]%a["t"],1)
@@ -65,7 +72,7 @@ class SeriesTests(unittest.TestCase):
                                 self.assertEqual(a["m"],pow(a["c"],a["d"],a["n"]))
 
     def test_invalid_settings(self):
-        cases = [{"topics":[]},{"topics":["9"]},{"topics":"1"},{"topics":[{}]},
+        cases = [{"topics":[]},{"topics":["10"]},{"topics":"1"},{"topics":[{}]},
                  {"level":0},{"level":True},{"count":21},{"count":0},{"count":"1.5"},
                  {"code":"M1-11-2-5-1234567890ABCDEF"},{"code":"M1-1-2-99-1234567890ABCDEF"},
                  {"code":"<script>"},{"code":123}]

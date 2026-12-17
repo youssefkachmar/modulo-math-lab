@@ -55,14 +55,20 @@ assert.equal(writes,3);
 assert.ok(!element('#print-document').innerHTML.includes('printed-solution'));
 events.afterprint();
 const correction=vm.runInContext("buildPrintDocument(series,'correction')",context);
-assert.equal((correction.match(/class="print-page/g)||[]).length,20);
+assert.equal((correction.match(/class="print-page/g)||[]).length,1);
 assert.equal((correction.match(/<math /g)||[]).length,promptCount+solutionCount);
 assert.ok(!correction.includes('katex-html'),'Print sheets must not contain the HTML formula layout tree');
 assert.ok(correction.includes('printed-solution'));
 const questions=vm.runInContext("buildPrintDocument(series,'exercises')",context);
-assert.equal((questions.match(/class="print-page/g)||[]).length,5);
+assert.equal((questions.match(/class="print-page/g)||[]).length,1);
 assert.ok(!questions.includes('printed-solution'));
 assert.ok(!questions.includes('writing-space'));
+assert.equal((questions.match(/class="printed-exercise"/g)||[]).length,20);
+for (const file of ['dist/print.css','dist/exercises.css']) {
+ const css=fs.readFileSync(file,'utf8');
+ assert.ok(!css.includes('min-height:267mm'));
+ assert.ok(!css.includes('break-after:page'));
+}
 const beforeToggle=renderCount;
 vm.runInContext('showSolutions=true;updateSolutions();showSolutions=false;updateSolutions();showSolutions=true;updateSolutions()',context);
 assert.equal(renderCount-beforeToggle,solutionCount,'Correction toggles typeset each solution only once');

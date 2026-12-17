@@ -4,12 +4,13 @@ import random
 import re
 import secrets
 from practice import practice_for
-from calculations import extended_gcd, factors, inverse, totient, rsa_keys, integer, calculate
+from calculations import extended_gcd, factors, inverse, totient, rsa_keys, integer, calculate, primitive_root_checks
 
 TOPICS = {
     "1": "Division euclidienne", "2": "PGCD & Bézout", "3": "Congruences",
     "4": "Inverse modulaire", "5": "Indicatrice d’Euler",
     "6": "Fermat & Euler", "7": "Chiffrement RSA", "8": "Équations de congruence",
+    "9": "Diffie–Hellman",
 }
 LEVELS = {1: "Découverte", 2: "Entraînement", 3: "Défi"}
 
@@ -158,6 +159,29 @@ def make_exercise(topic, level, rng):
                     math(f"{a}^{{{exponent}}}\\equiv( {a}^{{{phi}}})^{{{q}}}{a}^{{{r}}}\\equiv {a}^{{{r}}}\\pmod{{{n}}}")]
         solution += power_steps(a, r, n)
         answer = dict(a=a, exponent=exponent, n=n, value=pow(a,exponent,n))
+    elif topic == "9":
+        primes = {1: [11, 13, 17], 2: [19, 23, 29], 3: [31, 43, 47]}[level]
+        p = rng.choice(primes)
+        roots = [g for g in range(2, p)
+                 if all(check["residue"] != 1 for check in primitive_root_checks(g, p))]
+        g = rng.choice(roots)
+        a, b = rng.sample(range(2, p - 1), 2)
+        answer = calculate("diffie-hellman", dict(p=p, g=g, a=a, b=b))
+        A, B, K = answer["A"], answer["B"], answer["K"]
+        prompt = [text("Alice et Bob choisissent publiquement un nombre premier p et une racine primitive g. Leurs exposants secrets sont a et b. Calculer les valeurs publiques A et B, puis le secret partagé K par les deux méthodes. Expliquer ce qu’Eve devrait retrouver à partir des seules données publiques et le lien avec le logarithme discret."),
+                  math(fr"p={p},\quad g={g},\quad a={a},\quad b={b}")]
+        solution = [text("1. Alice et Bob calculent puis échangent leurs valeurs publiques :"),
+                    math(fr"A=g^a\bmod p={g}^{{{a}}}\bmod {p}={A}"),
+                    math(fr"B=g^b\bmod p={g}^{{{b}}}\bmod {p}={B}"),
+                    text("2. Alice utilise B avec son secret a ; Bob utilise A avec son secret b :"),
+                    math(fr"K_{{\mathrm{{Alice}}}}={B}^{{{a}}}\bmod {p}={K}"),
+                    math(fr"K_{{\mathrm{{Bob}}}}={A}^{{{b}}}\bmod {p}={K}"),
+                    text("3. Les deux résultats sont égaux car les exposants se multiplient :"),
+                    math(fr"B^a\equiv (g^b)^a=g^{{ab}}=(g^a)^b\equiv A^b\pmod{{{p}}}"),
+                    text(f"4. Eve connaît p = {p}, g = {g}, A = {A} et B = {B}, mais pas a, b ni K. Une voie consiste à retrouver un exposant secret à partir d’une valeur publique :"),
+                    math(fr"{g}^x\equiv {A}\pmod{{{p}}}"),
+                    text("Retrouver x est un problème de logarithme discret. Avec cet exposant, Eve pourrait calculer Bˣ modulo p. Avec les petits nombres du cours, une recherche est facile ; avec des paramètres adaptés, retrouver cet exposant est difficile. Calculer directement le secret à partir de A et B est le problème de Diffie–Hellman."),
+                    text("L’échange établit un secret commun ; il ne chiffre pas directement un message. Sans authentification, il ne garantit pas l’identité des participants.")]
     else:
         primes = [3,5,7,11] if level == 1 else [5,7,11,13] if level == 2 else [11,13,17,19]
         p, q = rng.sample(primes, 2)
@@ -189,7 +213,7 @@ def generate_series(data):
     if code:
         if not isinstance(code, str) or len(code) > 60:
             raise ValueError("Numéro de série invalide.")
-        match = re.fullmatch(r"M1-([1-8]{1,8})-([1-3])-(\d{1,2})-([0-9A-F]{16})", code.strip().upper())
+        match = re.fullmatch(r"M1-([1-9]{1,9})-([1-3])-(\d{1,2})-([0-9A-F]{16})", code.strip().upper())
         if not match:
             raise ValueError("Numéro invalide. Copiez le code complet commençant par M1-.")
         selection, level, count, seed = match.groups()

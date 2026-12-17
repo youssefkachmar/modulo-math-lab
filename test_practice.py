@@ -14,7 +14,7 @@ class PracticeTests(unittest.TestCase):
         return values
 
     def test_all_topics_feedback(self):
-        for topic in '12345678':
+        for topic in '123456789':
             for level in (1,2,3):
                 series=generate_series({'code':f'M1-{topic}-{level}-20-1234567890ABCDEF'})
                 for ex in series['exercises']:

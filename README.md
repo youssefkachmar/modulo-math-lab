@@ -28,21 +28,26 @@ Gardez la fenêtre du serveur ouverte pendant l’utilisation. Ctrl+C arrête le
 - Fermat et Euler : conditions, réduction de l’exposant et carrés successifs (également sans réduction lorsque les conditions ne sont pas remplies).
 - Indicatrice d’Euler : facteurs premiers, calcul et visualisation.
 - RSA : génération de clés, chiffrement et déchiffrement de nombres ou de textes UTF-8.
-- Carnet de cours : huit chapitres, exemples détaillés, six exercices avec corrections et formules LaTeX rendues avec KaTeX.
-- Séries d’exercices : huit thèmes, trois difficultés, 1 à 20 questions et corrections détaillées générées en Python.
+- Diffie–Hellman : vérification du nombre premier et de la racine primitive, valeurs publiques, secret partagé des deux côtés et explication du logarithme discret. L’exemple du cours (23, 5, 6, 15) donne A = 8, B = 19 et K = 2.
+- Carnet de cours : neuf chapitres, exemples détaillés, six exercices avec corrections et formules LaTeX rendues avec KaTeX.
+- Séries d’exercices : neuf thèmes, dont Diffie–Hellman, trois difficultés, 1 à 20 questions et corrections détaillées générées en Python.
 
 ## Préparer une série à imprimer
 
 Ouvrez **Les exercices** dans la navigation. Choisissez les thèmes, le niveau et le nombre de questions, puis cliquez sur **Générer une nouvelle série**. Les nombres changent à chaque nouvelle génération ; les questions d’une même feuille sont distinctes et les thèmes sélectionnés alternent.
 
-- **Imprimer les exercices** prépare une feuille A4 avec quatre exercices par page, sans lignes de rédaction et aucun corrigé, même si celui-ci est affiché à l’écran.
+- **Imprimer les exercices** prépare une feuille A4, sans lignes de rédaction et aucun corrigé, même si celui-ci est affiché à l’écran. Les exercices se répartissent selon la place disponible.
 - **Afficher le corrigé** révèle les méthodes, les divisions d’Euclide, les coefficients de Bézout et les vérifications.
-- **Imprimer le corrigé** prépare un document séparé avec une correction par page. Le même numéro de série figure sur les deux documents.
+- **Imprimer le corrigé** prépare un document séparé avec une pagination automatique. Le même numéro de série figure sur les deux documents.
 - Les boutons ouvrent directement la fenêtre d’impression, sans nouvel onglet. Les équations imprimées utilisent le MathML natif ; la feuille temporaire est libérée après fermeture de la fenêtre.
 - Pour créer un PDF, choisissez **Enregistrer au format PDF** dans la fenêtre d’impression. Utilisez A4, échelle 100 %, et désactivez les en-têtes/pieds de page ajoutés par le navigateur si nécessaire.
 - Copiez le numéro `M1-…` pour rouvrir la série via **Retrouver une série**. Il encode les thèmes, la difficulté, le nombre de questions et la graine aléatoire ; aucun compte ni stockage en ligne n’est nécessaire. L’adresse de la page contient également ce numéro.
 
 Le thème **Équations de congruence** propose des équations ax ≡ b (mod n), avec inverse, simplification par le PGCD ou absence de solution, et un corrigé imprimable. Les anciens numéros de série conservent leurs exercices.
+
+Le thème **Diffie–Hellman** propose le calcul de A, B et K, puis une question rédigée sur les données connues d’Eve et le logarithme discret. Les champs de réponse vérifient A, B et K ; le raisonnement se compare au corrigé.
+
+Pour une démonstration RSA avec un mot : choisir p = 61, q = 53, e = 17, puis le mode **Texte** et saisir **SALUT**. Les blocs chiffrés sont `2680 2790 2726 2310 2159`. Le bouton **Reprendre ce résultat pour déchiffrer** retrouve SALUT. L’encodage UTF-8 n’est pas lui-même un chiffrement ; le modèle RSA de l’application reste pédagogique.
 
 Les difficultés changent la taille des nombres et introduisent des entiers négatifs dans certains exercices Défi. RSA reste scolaire ; la calculatrice est autorisée. Chaque exercice propose trois indices progressifs et une vérification des résultats saisis, champ par champ. Les coefficients de Bézout et les représentants modulaires équivalents sont acceptés. La vérification porte sur les résultats numériques, pas sur le raisonnement rédigé ni la factorisation détaillée. Les feuilles imprimées restent séparées de ces outils interactifs.
 

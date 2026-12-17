@@ -33,7 +33,7 @@ async function calculate() {
  $('#result').setAttribute('aria-busy','true');
  try { const z=await api(current,inputs());if(id!==requestId||view!==current)return;
   if(current==='rsa')rsaKey=z;
-  $('#result').innerHTML=({inverse:renderInverse,euclide:renderEuclide,euler:renderEuler,ppcm:renderPPCM,congruences:renderCongruences,fermat:renderFermat,rsa:rsaResult})[current](z);
+  $('#result').innerHTML=({inverse:renderInverse,euclide:renderEuclide,euler:renderEuler,ppcm:renderPPCM,congruences:renderCongruences,fermat:renderFermat,'diffie-hellman':renderDiffieHellman,rsa:rsaResult})[current](z);
  } catch(e) {if(id===requestId)showError(e);} finally {if(id===requestId)$('#result').removeAttribute('aria-busy');}
 }
 async function crypt(action) {
@@ -73,4 +73,16 @@ function renderFermat(z) {
  const selected=z.rows.filter(r=>r.used);
  const powers=z.rows.length?z.rows.map(r=>tex(`(${z.a})^{${r.power}}\\equiv${r.residue}\\pmod{${z.n}}`)).join('')+tex(`${z.reduced}=${selected.map(r=>r.power).join('+')}`)+tex(`${selected.map(r=>r.residue).join('\\times')}\\equiv${z.value}\\pmod{${z.n}}`):tex(`(${z.a})^0=1`);
  return answer(theorem.toUpperCase(),tex(`(${z.a})^{${z.exponent}}\\equiv${z.value}\\pmod{${z.n}}`),z.exponent==='0'?'Pour un exposant nul, la puissance vaut 1 (convention de calcul, y compris 0⁰).':'Reste calculé exactement en Python.')+`<div class="steps">${step('Vérifier les conditions',conditions)}${step('Réduire l’exposant si possible',reduction)}${step('Terminer le calcul',powers)}</div>`;
+}
+
+function renderDiffieHellman(z) {
+ const checks=z.checks.map(c=>tex(`${z.g}^{${c.exponent}}\\equiv${c.residue}\\not\\equiv1\\pmod{${z.p}}`)).join('');
+ return answer('SECRET PARTAGÉ',tex(`K_{\\mathrm{Alice}}=K_{\\mathrm{Bob}}=${z.K}`),'Alice et Bob obtiennent le même résultat sans transmettre leurs exposants secrets.')+
+ `<div class="key-grid"><div class="key"><small>ALICE TRANSMET</small><p>A = ${z.A}</p></div><div class="key"><small>BOB TRANSMET</small><p>B = ${z.B}</p></div></div>`+
+ `<div class="steps">${step('Vérifier les paramètres publics',`<p>${z.p} est premier. On vérifie que ${z.g} est une racine primitive : pour chaque facteur premier r de p − 1, on teste g<sup>(p−1)/r</sup> modulo p.</p>`+checks+'<p>Aucun reste ne vaut 1 : g engendre les p − 1 résidus non nuls.</p>')}
+ ${step('Calculer les valeurs publiques',tex(`A=g^a\\bmod p=${z.g}^{${z.a}}\\bmod ${z.p}=${z.A}`)+tex(`B=g^b\\bmod p=${z.g}^{${z.b}}\\bmod ${z.p}=${z.B}`)+'<p>Alice envoie A à Bob. Bob envoie B à Alice. Les secrets a et b ne sont pas envoyés.</p>')}
+ ${step('Calculer le secret des deux côtés',tex(`K_{\\mathrm{Alice}}=${z.B}^{${z.a}}\\bmod ${z.p}=${z.K}`)+tex(`K_{\\mathrm{Bob}}=${z.A}^{${z.b}}\\bmod ${z.p}=${z.key_bob}`))}
+ ${step('Comprendre pourquoi les résultats coïncident',tex(`B^a\\equiv(g^b)^a=g^{ab}=(g^a)^b\\equiv A^b\\pmod p`)+tex(`${z.g}^{${z.product}}\\equiv${z.K}\\pmod{${z.p}}`))}</div>
+ <details><summary>Ce qu’Eve connaît : le logarithme discret</summary><p>Eve observe p = ${z.p}, g = ${z.g}, A = ${z.A} et B = ${z.B}. Une voie pour retrouver le secret consiste à déterminer un exposant x tel que :</p>${tex(`${z.g}^x\\equiv${z.A}\\pmod{${z.p}}`)}<p>C’est un logarithme discret. Cet exposant permettrait ensuite de calculer B<sup>x</sup> modulo p. Les petits nombres de cette simulation rendent la recherche facile ; des paramètres adaptés la rendent difficile. Retrouver directement K à partir des données publiques est le problème de Diffie–Hellman.</p></details>
+ <p class="small-note">Diffie–Hellman établit un secret commun ; il ne chiffre pas directement un message. En pratique, on dérive une clé à partir de ce secret et on authentifie les participants. Sans authentification, leur identité n’est pas garantie.</p>`;
 }

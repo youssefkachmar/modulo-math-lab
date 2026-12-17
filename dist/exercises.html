@@ -8,10 +8,10 @@
  <script defer src="vendor/katex/katex.min.js"></script><script defer src="worksheet.js"></script><script defer src="exercises.js"></script>
 </head>
 <body>
- <header><div class="header-inner"><a class="brand" href="index.html#home"><span class="brand-mark" aria-hidden="true"><span class="robot-eyes"></span><span class="robot-keys">▪ ▪ ▪</span></span><span>modulo<span class="brand-sub">LE LABO DES NOMBRES</span></span></a><nav class="top-nav" aria-label="Navigation principale"><a href="index.html#home">Le laboratoire</a><a class="active" href="exercises.html" aria-current="page">Les exercices</a></nav><span class="local-label"><i></i>Calculs en Python</span></div></header>
+ <header><div class="header-inner"><a class="brand" href="index.html#home"><span class="brand-mark" aria-hidden="true"><span class="robot-eyes"></span><span class="robot-keys">▪ ▪ ▪</span></span><span>modulo<span class="brand-sub">ARITHMÉTIQUE</span></span></a><nav class="top-nav" aria-label="Navigation principale"><a href="index.html#home">Calculateurs</a><a class="active" href="exercises.html" aria-current="page">Les exercices</a></nav><span class="local-label"><i></i>Calculs en Python</span></div></header>
  <main class="exercise-app">
-  <div class="breadcrumb"><a href="index.html#home">Le laboratoire</a><span>/</span><span>Les exercices</span></div>
-  <section class="exercise-intro"><div><span class="overline">LE BUREAU D’ENTRAÎNEMENT</span><h1>À vous de jouer.</h1><p>Une nouvelle série, un crayon, et les idées au clair.<br>Préparez votre feuille, puis retrouvez le raisonnement dans le corrigé.</p></div><div class="paper-badge" aria-hidden="true"><span>EXOS</span><b>∑</b><small>01 / ∞</small></div></section>
+  <div class="breadcrumb"><a href="index.html#home">Calculateurs</a><span>/</span><span>Les exercices</span></div>
+  <section class="exercise-intro"><div><span class="overline">ARITHMÉTIQUE</span><h1>Séries d’exercices</h1><p>Générez des exercices par thème et par niveau, avec leur corrigé.</p></div><div class="paper-badge" aria-hidden="true"><span>EXOS</span><b>∑</b><small>01 / ∞</small></div></section>
   <div class="exercise-layout">
    <aside class="series-settings">
     <div class="panel-heading"><span class="section-index">1</span><h2>Composer une série</h2></div>
@@ -25,6 +25,7 @@
       <label><input type="checkbox" name="topic" value="6" checked>Fermat & Euler</label>
       <label><input type="checkbox" name="topic" value="7" checked>Chiffrement RSA</label>
       <label><input type="checkbox" name="topic" value="8" checked>Équations de congruence</label>
+      <label><input type="checkbox" name="topic" value="9" checked>Diffie–Hellman</label>
      </div></fieldset>
      <label for="series-level">La difficulté<select id="series-level"><option value="1">Découverte · petits nombres</option><option value="2" selected>Entraînement · méthodes complètes</option><option value="3">Défi · nombres plus grands et signés</option></select></label>
      <label for="series-count">Nombre d’exercices<input id="series-count" type="number" min="1" max="20" value="7" required><small>De 1 à 20. Les thèmes alternent dans la série.</small></label>
@@ -35,7 +36,7 @@
    </aside>
    <section class="series-workspace" aria-labelledby="series-title">
     <div id="series-status" role="status" aria-live="polite"></div>
-    <div id="empty-series" class="empty-series"><span class="empty-number">a × vous = progrès</span><h2>Votre prochaine série commence ici.</h2><p>Choisissez les thèmes à gauche, puis générez une feuille.<br>Les corrections restent masquées jusqu’à ce que vous les demandiez.</p><div class="empty-steps"><span>01 · Choisir</span><span>02 · Chercher</span><span>03 · Comprendre</span></div></div>
+    <div id="empty-series" class="empty-series"><h2>Aucune série générée</h2><p>Choisissez les thèmes à gauche, puis générez une feuille.<br>Les corrections restent masquées jusqu’à ce que vous les demandiez.</p></div>
     <div id="series-result" hidden>
      <div class="series-heading"><div><span class="overline">VOTRE FEUILLE DE TRAVAIL</span><h2 id="series-title">Série d’exercices</h2><p id="series-meta"></p></div><span class="sheet-stamp">MODULO<br>ENTRAÎNEMENT</span></div>
      <div class="series-code-row"><code id="current-code"></code><button id="copy-code" type="button">Copier le numéro</button></div>
@@ -45,7 +46,7 @@
     </div>
    </section>
   </div>
-  <footer><span><strong>modulo</strong> À chaque essai, une idée plus claire.</span><a href="index.html#home">Retour au laboratoire →</a></footer>
+  <footer><span><strong>modulo</strong></span><a href="index.html#home">Retour aux calculateurs →</a></footer>
  </main>
  <div id="print-document"></div>
 </body></html>
